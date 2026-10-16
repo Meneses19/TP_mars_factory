@@ -1,0 +1,63 @@
+cmake_minimum_required(VERSION 4.0)
+project(TP_mars_factory)
+
+set(CMAKE_CXX_STANDARD 14)
+
+include_directories(Comandos)
+include_directories(Engenheiros)
+include_directories(Fabrica)
+include_directories(Grelha)
+include_directories(Items)
+include_directories(Maquinas)
+include_directories(Utils)
+
+add_executable(TP_mars_factory
+    Comandos/Comando.cpp
+    Comandos/Comando.h
+    Comandos/ComandosEngenheiros.cpp
+    Comandos/ComandosEngenheiros.h
+    Comandos/ComandosFabrica.cpp
+    Comandos/ComandosFabrica.h
+    Comandos/ComandosGerais.cpp
+    Comandos/ComandosGerais.h
+    Comandos/ComandosMaquinas.cpp
+    Comandos/ComandosMaquinas.h
+    Engenheiros/Engenheiro.cpp
+    Engenheiros/Engenheiro.h
+    Fabrica/Fabrica.cpp
+    Fabrica/Fabrica.h
+    Grelha/Cratera.cpp
+    Grelha/Cratera.h
+    Grelha/Deposito.cpp
+    Grelha/Deposito.h
+    Grelha/Grelha.cpp
+    Grelha/Grelha.h
+    Grelha/Posicao.cpp
+    Grelha/Posicao.h
+    Grelha/Solo.cpp
+    Grelha/Solo.h
+    Grelha/Terreno.cpp
+    Grelha/Terreno.h
+    Items/Item.cpp
+    Items/item.h
+    Maquinas/Lancador.cpp
+    Maquinas/Lancador.h
+    Maquinas/Maquina.cpp
+    Maquinas/Maquina.h
+    Maquinas/Oficina.cpp
+    Maquinas/Oficina.h
+    Maquinas/Perfuradora.cpp
+    Maquinas/Perfuradora.h
+    Maquinas/Refinaria.cpp
+    Maquinas/Refinaria.h
+    Maquinas/Silo.cpp
+    Maquinas/Silo.h
+    Maquinas/Transportador.cpp
+    Maquinas/Transportador.h
+    Utils/Ecra.cpp
+    Utils/Ecra.h
+    Utils/Settings.cpp
+    Utils/Settings.h
+    Utils/Simulador.cpp
+    Utils/Simulador.h
+    main.cpp)
