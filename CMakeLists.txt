@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 4.0)
 project(TP_mars_factory)
 
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 17)
 
 include_directories(Comandos)
 include_directories(Engenheiros)
@@ -30,8 +30,8 @@ add_executable(TP_mars_factory
     Grelha/Cratera.h
     Grelha/Deposito.cpp
     Grelha/Deposito.h
-    Grelha/Grelha.cpp
-    Grelha/Grelha.h
+        Grelha/Celula.cpp
+        Grelha/Celula.h
     Grelha/Posicao.cpp
     Grelha/Posicao.h
     Grelha/Solo.cpp
@@ -60,4 +60,16 @@ add_executable(TP_mars_factory
     Utils/Settings.h
     Utils/Simulador.cpp
     Utils/Simulador.h
-    main.cpp)
+    main.cpp
+        Items/Agua.cpp
+        Items/Agua.h
+        Items/Kit.cpp
+        Items/Kit.h
+        Items/Ferro.cpp
+        Items/Ferro.h
+        Items/SilicioBruto.cpp
+        Items/SilicioBruto.h
+        Items/Gelo.cpp
+        Items/Gelo.h
+        Items/SilicioPuro.cpp
+        Items/SilicioPuro.h)

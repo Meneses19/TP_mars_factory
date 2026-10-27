@@ -1,6 +1,16 @@
-#include "Utils/Simulador.h"
+#include "Fabrica/Fabrica.h"
+#include "Utils/Ecra.h"
+#include <iostream>
 
-int main() {
-    // Aqui depois vais iniciar o teu simulador
-    return 0;
-}
+using namespace std;
+
+    int main() {
+        Fabrica fabrica;
+        Ecra ecra;
+        // A fábrica envia o estado atual para o ecrã
+        fabrica.desenhar(ecra);
+        // O ecrã imprime o seu buffer na consola
+        ecra.mostra();
+
+        return 0;
+    }
