@@ -9,6 +9,7 @@
 #include "../Grelha/Celula.h"
 #include "../Utils/Ecra.h"
 using namespace std;
+
 class Fabrica {
 private:
     vector<vector<Celula*>> mapa;
@@ -21,7 +22,7 @@ private:
     void colocarElementosAleatorios(int quantidade, char tipoElemento);
 
 public:
-    Fabrica();
+    Fabrica(int l, int c); //atualizado para receber dimensões
     ~Fabrica();
     // Evita copias da fabrica
     Fabrica(const Fabrica&) = delete;
