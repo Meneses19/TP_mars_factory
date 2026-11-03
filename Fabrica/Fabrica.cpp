@@ -9,6 +9,7 @@
 #include "../Grelha/Deposito.h"
 #include <cstdlib>
 #include <ctime>
+#include "../Items/Item.h"
 
 using namespace std;
 
@@ -52,15 +53,20 @@ void Fabrica::colocarElementosAleatorios(int quantidade, char tipoElemento) {
     while (colocados < quantidade) {
         int l = rand() % linhas;
         int c = rand() % colunas;
-        // So substitui se a célula tiver vazia
+        // Só substitui se a célula estiver vazia
         if (mapa[l][c]->getTerreno()->getCaracter() == ' ') {
             Terreno* novoTerreno = nullptr;
+            
             if (tipoElemento == '#') {
                 novoTerreno = new Cratera();
             } else if (tipoElemento == 'f' || tipoElemento == 'S' || tipoElemento == 'g') {
                 int qtd = Settings::deposito_quantidade_min + rand() % (Settings::deposito_quantidade_max - Settings::deposito_quantidade_min + 1);
-                novoTerreno = new Deposito(nullptr, qtd);
+                
+                // A correção: cria o item associado ao material em vez de enviar "nullptr"
+                Item* novoItem = new Item(tipoElemento); 
+                novoTerreno = new Deposito(novoItem, qtd);
             }
+            
             if (novoTerreno != nullptr) {
                 mapa[l][c]->setTerreno(novoTerreno);
                 colocados++;
@@ -68,7 +74,6 @@ void Fabrica::colocarElementosAleatorios(int quantidade, char tipoElemento) {
         }
     }
 }
-
 void Fabrica::desenhar(Ecra& ecra) const {
     ecra.limpar();
     //Desenhar as letras das colunas
