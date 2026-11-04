@@ -12,6 +12,7 @@ include_directories(Maquinas)
 include_directories(Utils)
 
 add_executable(TP_mars_factory
+    main.cpp
     Comandos/Comando.cpp
     Comandos/Comando.h
     Comandos/ComandosEngenheiros.cpp
