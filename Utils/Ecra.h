@@ -11,15 +11,13 @@ class Ecra {
 private:
     static const int MAX_LINHAS = 40;
     static const int MAX_COLUNAS = 80;
-
     char buffer[MAX_LINHAS][MAX_COLUNAS];
-
     int cursorLinha;
     int cursorColuna;
+    int maxLinhaUsada;
 
 public:
     Ecra();
-
     void limpar(); // Preenche o buffer interno com espaços
     void posicionarCursor(int linha, int coluna); // Define onde a próxima escrita começa
     void escrever(char c); // Escreve um caracter e avança o cursor

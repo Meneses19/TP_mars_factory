@@ -9,15 +9,12 @@ class Maquina {
 private:
     int custo;
     char direcaoSaida; // 'c', 'b', 'e', 'd'
-
 public:
     virtual ~Maquina() = default;
     int getCusto() const { return custo; }
     void setCusto(int c) { custo = c; }
-
     char getDirecaoSaida() const { return direcaoSaida; }
     void setDirecaoSaida(char d) { direcaoSaida = d; }
-
     virtual char getCaracter() const = 0;
     virtual void opera() = 0;
 };

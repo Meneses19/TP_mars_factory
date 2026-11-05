@@ -23,12 +23,10 @@ public:
     }
     Terreno* getTerreno() const { return terreno; }
     Maquina* getMaquina() const { return maquina; }
-
     void setTerreno(Terreno* t) {
         if (terreno != nullptr) delete terreno;
         terreno = t;
     }
-
     bool colocarMaquina(Maquina* m) {
         if (maquina != nullptr) return false;
         if (terreno != nullptr && !terreno->aceitaMaquina()) return false;

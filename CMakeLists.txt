@@ -12,7 +12,6 @@ include_directories(Maquinas)
 include_directories(Utils)
 
 add_executable(TP_mars_factory
-    main.cpp
     Comandos/Comando.cpp
     Comandos/Comando.h
     Comandos/ComandosEngenheiros.cpp
@@ -40,7 +39,7 @@ add_executable(TP_mars_factory
     Grelha/Terreno.cpp
     Grelha/Terreno.h
     Items/Item.cpp
-    Items/item.h
+        Items/Item.h
     Maquinas/Lancador.cpp
     Maquinas/Lancador.h
     Maquinas/Maquina.cpp

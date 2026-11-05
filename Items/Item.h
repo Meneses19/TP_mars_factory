@@ -6,16 +6,13 @@
 #define TP_MARS_FACTORY_ITEM_H
 
 class Item {
-protected:
+private:
     char caracter;
 public:
     Item(char c) : caracter(c) {}
     virtual ~Item() = default;
-
     char getCaracter() const { return caracter; }
-
-    // Deixou de ser '= 0' para não bloquear a compilação
-    virtual Item* transforma() { return nullptr; }
+    virtual Item* transforma() = 0;
 };
 
 #endif //TP_MARS_FACTORY_ITEM_H

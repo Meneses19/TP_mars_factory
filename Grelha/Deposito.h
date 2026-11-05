@@ -12,21 +12,18 @@ class Deposito : public Terreno {
 private:
     Item* materiaPrima;
     int quantidade;
-
 public:
     // Construtor recebe o item
     Deposito(Item* item, int qtd) : materiaPrima(item), quantidade(qtd) {}
     ~Deposito() override {
         delete materiaPrima;
     }
-
     char getCaracter() const override {
         if (quantidade <= 0) return ' ';
         if (materiaPrima == nullptr) return '?';
         if (materiaPrima->getCaracter() == 'f') return '%';
         if (materiaPrima->getCaracter() == 'S') return '$';
         if (materiaPrima->getCaracter() == 'g') return '~';
-
         return '?';
     }
     bool aceitaMaquina() const override { return true; }

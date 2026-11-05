@@ -12,10 +12,7 @@ class Cratera : public Terreno {
 public:
     Cratera() = default;
     ~Cratera() override = default;
-
     char getCaracter() const override { return '#'; }
     bool aceitaMaquina() const override { return false; }
 };
-
-
 #endif //TP_MARS_FACTORY_CRATERA_H

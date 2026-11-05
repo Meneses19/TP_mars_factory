@@ -30,5 +30,7 @@ public:
     void avancaInstante();
     // Pega no estado atual da matriz e envia para o buffer do ecrã
     void desenhar(Ecra& ecra) const;
+    void limparMapa();
+    void redimensionar(int l, int c);
 };
 #endif //TP_MARS_FACTORY_FABRICA_H

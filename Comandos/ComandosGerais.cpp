@@ -4,14 +4,12 @@
 
 #include "ComandosGerais.h"
 
-bool ComandoFim::executar(Fabrica& fabrica) {
+bool ComandoFim::executa(Fabrica* fabrica, const vector<string>& args) {
     cout << "A encerrar o simulador...\n";
-    // Retorna falso para quebrar o ciclo principal e terminar o programa
     return false; 
 }
-
-bool ComandoAjuda::executar(Fabrica& fabrica) {
-    // Lista os comandos conforme o enunciado
+/*
+bool ComandoAjuda::executa(Fabrica* fabrica, const vector<string>& args) {
     cout << "\n--- Comandos Disponiveis ---\n";
     cout << "fabrica <nl> <nc> - Cria a fabrica\n";
     cout << "carrega <ficheiro> - Cria a fabrica a partir de ficheiro\n";
@@ -26,6 +24,8 @@ bool ComandoAjuda::executar(Fabrica& fabrica) {
     cout << "fim - Encerra o simulador\n";
     cout << "\nPrime ENTER para continuar...";
     
-    cin.ignore(10000, '\n'); // Pausa o ecrã até o utilizador dar Enter
-    return true; // Retorna verdadeiro para o jogo continuar
+    cin.clear();
+    cin.ignore(10000, '\n');
+    return true;
 }
+*/
