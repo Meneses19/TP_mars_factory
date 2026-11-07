@@ -112,7 +112,8 @@ void Fabrica::limparMapa() {
     }
     mapa.clear();
     mapa.shrink_to_fit();
-}/*
+}
+/*
 void Fabrica::redimensionar(int l, int c) {
     limparMapa();
     linhas = l;

@@ -24,6 +24,7 @@ private:
 public:
     Fabrica(int l, int c); //atualizado para receber dimensões
     ~Fabrica();
+    Celula* getCelula(int l, int c) const { return mapa[l][c];}
     // Evita copias da fabrica
     Fabrica(const Fabrica&) = delete;
     Fabrica& operator=(const Fabrica&) = delete;
@@ -31,6 +32,6 @@ public:
     // Pega no estado atual da matriz e envia para o buffer do ecrã
     void desenhar(Ecra& ecra) const;
     void limparMapa();
-    void redimensionar(int l, int c);
+
 };
 #endif //TP_MARS_FACTORY_FABRICA_H

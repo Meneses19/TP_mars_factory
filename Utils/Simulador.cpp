@@ -21,6 +21,14 @@ void Simulador::iniciar() {
     while (aCorrer) {
         fabrica.desenhar(ecra);
         ecra.mostra();
+        Terreno* t = fabrica.getCelula(0, 1) -> getTerreno();
+        if (t->getCaracter() == ' ') {
+            cout << "Terreno: Solo (Vazio)" << endl;
+        } else if (t->getCaracter() == '#') {
+            cout << "Terreno: Cratera" << endl;
+        } else {
+            cout << "Terreno: Deposito (Caracter: " << t->getCaracter() << ")" << endl;
+        }
         cout << "\nComando: ";
         getline(cin, input);
         stringstream ss(input);

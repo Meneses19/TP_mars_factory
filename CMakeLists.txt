@@ -32,9 +32,7 @@ add_executable(TP_mars_factory
     Grelha/Deposito.h
         Grelha/Celula.cpp
         Grelha/Celula.h
-    Grelha/Posicao.cpp
-    Grelha/Posicao.h
-    Grelha/Solo.cpp
+        Grelha/Solo.cpp
     Grelha/Solo.h
     Grelha/Terreno.cpp
     Grelha/Terreno.h
