@@ -8,7 +8,7 @@
 
 class SilicioBruto : public Item {
 public:
-    SilicioBruto() : Item('s') {}
+    SilicioBruto() : Item('S') {}
     Item* transforma() override {
         return nullptr; // retorna new SilicioBruto()
     }

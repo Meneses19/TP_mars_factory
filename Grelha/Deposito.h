@@ -29,5 +29,13 @@ public:
     bool aceitaMaquina() const override { return true; }
     int getQuantidade() const { return quantidade; }
     void extrair() { if (quantidade > 0) quantidade--; }
+    string getDescricao() const override {
+        if (quantidade <= 0 || materiaPrima == nullptr) return "Solo";
+        std::string tipo = "Desconhecido";
+        if (materiaPrima->getCaracter() == 'f') tipo = "Minerio de Ferro";
+        else if (materiaPrima->getCaracter() == 'S') tipo = "Silicio Bruto";
+        else if (materiaPrima->getCaracter() == 'g') tipo = "Gelo";
+        return "Deposito de " + tipo + " (" + std::to_string(quantidade) + " unidades)";
+    }
 };
 #endif //TP_MARS_FACTORY_DEPOSITO_H

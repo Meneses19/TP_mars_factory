@@ -14,5 +14,6 @@ public:
     ~Cratera() override = default;
     char getCaracter() const override { return '#'; }
     bool aceitaMaquina() const override { return false; }
+    string getDescricao() const override { return "Cratera"; }
 };
 #endif //TP_MARS_FACTORY_CRATERA_H

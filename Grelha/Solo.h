@@ -14,5 +14,6 @@ public:
     ~Solo() override = default;
     char getCaracter() const override { return ' '; }
     bool aceitaMaquina() const override { return true; }
+    string getDescricao() const override { return "Solo"; }
 };
 #endif //TP_MARS_FACTORY_SOLO_H

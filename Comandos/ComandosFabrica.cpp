@@ -3,28 +3,108 @@
 //
 
 #include "ComandosFabrica.h"
+#include "../Fabrica/Fabrica.h"
+#include "../Utils/Settings.h"
 #include <iostream>
-/*
-bool ComandoFabrica::executa(Fabrica* fabrica, const vector<string>& args) {
-    // args[0] = "fabrica", args[1] = linhas, args[2] = colunas
-    if (args.size() < 3) {
+
+bool ComandoFabrica::executa(Fabrica& fabrica, const vector<string>& args) {
+    if (args.size() != 3) {
         cout << "Erro: Faltam argumentos. Uso correto: fabrica <linhas> <colunas>\n";
         return true;
     }
-    try {
-        int l = stoi(args[1]);
-        int c = stoi(args[2]);
-        if (l < 5 || c < 5 || l > 26 || c > 26) {
-            cout << "Erro: Dimensoes invalidas. Usa valores entre 5 e 26.\n";
-        } else {
-            fabrica->redimensionar(l, c);
-            cout << "Fabrica criada com " << l << "x" << c << " com sucesso!\n";
-        }
-    } catch (...) {
-        cout << "Erro: As dimensoes tem de ser numeros inteiros.\n";
+    if (fabrica.estaCriada()) {
+        cout << "Erro: A fabrica ja foi criada.\n";
+        return true;
     }
-    cout << "Prime ENTER para continuar...";
-    cin.clear();
-    cin.ignore(10000, '\n');
-    return true; // Mantém o simulador a correr
-}*/
+    int nl = 0;
+    int nc = 0;
+    if (!Comando::lerInteiro(args[1], nl) || !Comando::lerInteiro(args[2], nc)) {
+        cout << "Erro: As dimensoes tem de ser numeros inteiros.\n";
+        return true;
+    }
+    if (nl < 1 || nl > Settings::fabrica_max_linhas ||
+        nc < 1 || nc > Settings::fabrica_max_colunas) {
+        cout << "Erro: Dimensoes invalidas. Use valores entre 1 e "
+                  << Settings::fabrica_max_linhas << "x"
+                  << Settings::fabrica_max_colunas << ".\n";
+        return true;
+        }
+    if (fabrica.criar(nl, nc)) {
+        cout << "Fabrica criada com " << nl << "x" << nc << ".\n";
+    }
+    return true;
+}
+bool ComandoCarrega::executa(Fabrica& fabrica, const vector<string>& args) {
+    if (args.size() != 2) {
+        cout << "Erro: Uso correto: " << getSintaxe() << '\n';
+        return true;
+    }
+    string erro;
+    if (fabrica.carregarDeFicheiro(args[1], erro)) {
+        cout << "Fabrica carregada de '" << args[1] << "'.\n";
+    } else {
+        cout << "Erro: " << erro << '\n';
+    }
+    return true;
+}
+bool ComandoAvanca::executa(Fabrica& fabrica, const vector<string>& args) {
+    if (args.size() > 2) {
+        cout << "Erro: Uso correto: " << getSintaxe() << '\n';
+        return true;
+    }
+    int n = 1;
+    if (args.size() == 2) {
+        if (!Comando::lerInteiro(args[1], n) || n < 1) {
+            cout << "Erro: O numero de instantes tem de ser um inteiro >= 1.\n";
+            return true;
+        }
+    }
+    fabrica.avancarInstantes(n);
+    cout << "Simulacao avancou " << n << " instante(s).\n";
+    return true;
+}
+bool ComandoEstado::executa(Fabrica& fabrica, const vector<string>& args) {
+    if (args.size() != 1) {
+        cout << "Erro: Uso correto: " << getSintaxe() << '\n';
+        return true;
+    }
+    cout << fabrica.obterEstado();
+    return true;
+}
+bool ComandoLPosicao::executa(Fabrica& fabrica, const vector<string>& args) {
+    if (args.size() < 2 || args.size() > 3) {
+        cout << "Erro: Uso correto: " << getSintaxe() << '\n';
+        return true;
+    }
+    int l = 0;
+    int c = 0;
+    if (!Comando::lerCoordenadas(args[1], l, c)) {
+        cout << "Erro: Coordenadas invalidas (use duas letras, ex: AB).\n";
+        return true;
+    }
+    int n = -1;
+    if (args.size() == 3) {
+        if (!Comando::lerInteiro(args[2], n) || n < 1) {
+            cout << "Erro: O parametro n tem de ser um inteiro >= 1.\n";
+            return true;
+        }
+    }
+    cout << fabrica.obterInfoPosicao(l, c, n);
+    return true;
+}
+bool ComandoGrava::executa(Fabrica& fabrica, const vector<string>& args) {
+    if (args.size() != 2) {
+        cout << "Erro: Uso correto: " << getSintaxe() << '\n';
+        return true;
+    }
+    cout << "Comando 'grava' validado (funcionalidade ativa apenas na Entrega Final).\n";
+    return true;
+}
+bool ComandoRecupera::executa(Fabrica& fabrica, const vector<string>& args) {
+    if (args.size() != 2) {
+        cout << "Erro: Uso correto: " << getSintaxe() << '\n';
+        return true;
+    }
+    cout << "Comando 'recupera' validado (funcionalidade ativa apenas na Entrega Final).\n";
+    return true;
+}

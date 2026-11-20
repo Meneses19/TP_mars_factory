@@ -1,60 +1,110 @@
-//
-// Created by guilh on 16/10/2026.
-//
 #include "Simulador.h"
-#include "../Fabrica/Fabrica.h"
-#include "Ecra.h"
-#include "../Comandos/ComandosGerais.h"
-#include <iostream>
-#include <string>
-#include <sstream>
-#include <vector>
+#include "../Comandos/ComandosEngenheiros.h"
 #include "../Comandos/ComandosFabrica.h"
+#include "../Comandos/ComandosGerais.h"
+#include "../Comandos/ComandosMaquinas.h"
+#include <fstream>
+#include <iostream>
+#include <sstream>
 
-using namespace std;
+Simulador::Simulador() : profundidadeExecuta(0) {
+    registarComandos();
+}
 
+Simulador::~Simulador() {
+    libertarComandos();
+}
+
+void Simulador::registarComandos() {
+    comandos.push_back(new ComandoFabrica());
+    comandos.push_back(new ComandoCarrega());
+    comandos.push_back(new ComandoAvanca());
+    comandos.push_back(new ComandoCompra());
+    comandos.push_back(new ComandoVende());
+    comandos.push_back(new ComandoRoda());
+    comandos.push_back(new ComandoMelhora());
+    comandos.push_back(new ComandoContrata());
+    comandos.push_back(new ComandoAtribui());
+    comandos.push_back(new ComandoDespede());
+    comandos.push_back(new ComandoEstado());
+    comandos.push_back(new ComandoLPosicao());
+    comandos.push_back(new ComandoGrava());
+    comandos.push_back(new ComandoRecupera());
+    comandos.push_back(new ComandoExecuta(*this));
+    comandos.push_back(new ComandoAjuda(comandos));
+    comandos.push_back(new ComandoFim());
+}
+void Simulador::libertarComandos() {
+    for (Comando* cmd : comandos) {
+        delete cmd;
+    }
+    comandos.clear();
+}
+Comando* Simulador::procurarComando(const string& nome) const {
+    for (Comando* cmd : comandos) {
+        if (cmd->getNome() == nome) {
+            return cmd;
+        }
+    }
+    return nullptr;
+}
+bool Simulador::processarLinha(const string& linha) {
+    istringstream iss(linha);
+    string palavra;
+    vector<string> args;
+    while (iss >> palavra) {
+        args.push_back(palavra);
+    }
+    if (args.empty()) {
+        return true;
+    }
+    Comando* cmd = procurarComando(args[0]);
+    if (cmd == nullptr) {
+        cout << "Erro: Comando '" << args[0] << "' nao reconhecido. Use 'ajuda'.\n";
+        return true;
+    }
+    if (!fabrica.estaCriada() &&
+        args[0] != "fabrica" && args[0] != "carrega" &&
+        args[0] != "ajuda" && args[0] != "fim" && args[0] != "executa") {
+        cout << "Erro: Deve primeiro criar a fabrica ('fabrica' ou 'carrega').\n";
+        return true;
+    }
+    return cmd->executa(fabrica, args);
+}
+bool Simulador::executarFicheiro(const string& nomeFicheiro) {
+    if (profundidadeExecuta >= 10) {
+        cout << "Erro: Limite de chamadas encadeadas de 'executa' atingido.\n";
+        return true;
+    }
+    ifstream ficheiro(nomeFicheiro);
+    if (!ficheiro.is_open()) {
+        cout << "Erro: Nao foi possivel abrir o ficheiro '" << nomeFicheiro << "'.\n";
+        return true;
+    }
+    profundidadeExecuta++;
+    string linha;
+    bool continuar = true;
+    while (continuar && getline(ficheiro, linha)) {
+        if (!linha.empty() && linha.back() == '\r') {
+            linha.pop_back();
+        }
+        if (linha.empty()) continue;
+        cout << "> " << linha << '\n';
+        continuar = processarLinha(linha);
+    }
+    profundidadeExecuta--;
+    return continuar;
+}
 void Simulador::iniciar() {
-    Fabrica fabrica(0, 0);
-    Ecra ecra;
     string input;
     bool aCorrer = true;
     while (aCorrer) {
         fabrica.desenhar(ecra);
         ecra.mostra();
-        Terreno* t = fabrica.getCelula(0, 1) -> getTerreno();
-        if (t->getCaracter() == ' ') {
-            cout << "Terreno: Solo (Vazio)" << endl;
-        } else if (t->getCaracter() == '#') {
-            cout << "Terreno: Cratera" << endl;
-        } else {
-            cout << "Terreno: Deposito (Caracter: " << t->getCaracter() << ")" << endl;
-        }
         cout << "\nComando: ";
-        getline(cin, input);
-        stringstream ss(input);
-        string palavra;
-        vector<string> args;
-        while (ss >> palavra) {
-            args.push_back(palavra);
+        if (!getline(cin, input)) {
+            break;
         }
-        if (args.empty()) continue;
-        string nomeComando = args[0];
-        Comando* cmd = nullptr;
-        if (nomeComando == "fim") {
-            cmd = new ComandoFim();
-        /*} else if (nomeComando == "ajuda") {
-            cmd = new ComandoAjuda();
-        } else if (nomeComando == "fabrica") {
-            cmd = new ComandoFabrica();
-        */} else {
-            //cout << "Comando nao reconhecido. Escreve 'ajuda' para ver a lista.\n";
-            cout << "Prime ENTER para continuar...";
-            cin.clear();
-            cin.ignore(10000, '\n');
-        }
-        if (cmd != nullptr) {
-            aCorrer = cmd->executa(&fabrica, args);
-            delete cmd;
-        }
+        aCorrer = processarLinha(input);
     }
 }

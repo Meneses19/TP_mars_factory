@@ -8,12 +8,16 @@
 #include "../Fabrica/Fabrica.h"
 #include <string>
 
-using namespace std;
-
 class Comando {
 public:
     virtual ~Comando() = default;
-    virtual bool executa(Fabrica* fabrica, const vector<string>& args) = 0;
+    static bool lerInteiro(const string& texto, int& valor);
+    static bool lerCoordenadas(const string& texto, int& linha, int& coluna);
+    static bool lerDirecao(const string& texto, char& dir);
+    virtual string getNome() const = 0;
+    virtual string getSintaxe() const = 0;
+    virtual string getDescricao() const = 0;
+    virtual bool executa(Fabrica& fabrica, const vector<string>& args) = 0;
 };
 
 #endif //TP_MARS_FACTORY_COMANDO_H

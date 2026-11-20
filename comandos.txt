@@ -1,0 +1,5 @@
+compra P AA d
+compra T AB d
+avanca 2
+estado
+lposicao AA

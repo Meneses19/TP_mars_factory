@@ -1,31 +1,45 @@
-//
-// Created by guilh on 16/10/2026.
-//
-
+// Comandos/ComandosGerais.cpp
 #include "ComandosGerais.h"
+#include "../Utils/Simulador.h"
+#include <iostream>
 
-bool ComandoFim::executa(Fabrica* fabrica, const vector<string>& args) {
+bool ComandoFim::executa(Fabrica& fabrica, const vector<string>& args) {
+    if (args.size() != 1) {
+        cout << "Erro: Uso correto: " << getSintaxe() << '\n';
+        return true;
+    }
     cout << "A encerrar o simulador...\n";
-    return false; 
+    return false;
 }
-/*
-bool ComandoAjuda::executa(Fabrica* fabrica, const vector<string>& args) {
-    cout << "\n--- Comandos Disponiveis ---\n";
-    cout << "fabrica <nl> <nc> - Cria a fabrica\n";
-    cout << "carrega <ficheiro> - Cria a fabrica a partir de ficheiro\n";
-    cout << "avanca [n] - Avanca n instantes\n";
-    cout << "compra <tipo> <lc> <dir> - Compra uma maquina\n";
-    cout << "vende <lc> - Vende uma maquina\n";
-    cout << "roda <lc> <dir> - Roda uma maquina\n";
-    cout << "melhora <lc> - Melhora uma maquina\n";
-    cout << "estado - Mostra o estado da fabrica\n";
-    cout << "lposicao <lc> [n] - Lista informacao da posicao\n";
-    cout << "ajuda [comando] - Mostra ajuda detalhada\n";
-    cout << "fim - Encerra o simulador\n";
-    cout << "\nPrime ENTER para continuar...";
-    
-    cin.clear();
-    cin.ignore(10000, '\n');
+bool ComandoAjuda::executa(Fabrica& fabrica, const vector<string>& args) {
+    if (args.size() > 2) {
+        cout << "Erro: Uso correto: " << getSintaxe() << '\n';
+        return true;
+    }
+    if (args.size() == 1) {
+        cout << "\n--- Comandos Disponiveis ---\n";
+        for (const Comando* cmd : comandosDisponiveis) {
+            cout << "  " << cmd->getSintaxe() << " - " << cmd->getDescricao() << '\n';
+        }
+        cout << '\n';
+        return true;
+    }
+    const string& alvo = args[1];
+    for (const Comando* cmd : comandosDisponiveis) {
+        if (cmd->getNome() == alvo) {
+            cout << "Sintaxe:   " << cmd->getSintaxe() << '\n'
+                      << "Descricao: " << cmd->getDescricao() << '\n';
+            return true;
+        }
+    }
+    cout << "Erro: Comando '" << alvo << "' desconhecido.\n";
     return true;
 }
-*/
+
+bool ComandoExecuta::executa(Fabrica& fabrica, const vector<string>& args) {
+    if (args.size() != 2) {
+        cout << "Erro: Uso correto: " << getSintaxe() << '\n';
+        return true;
+    }
+    return simulador.executarFicheiro(args[1]);
+}

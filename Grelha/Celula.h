@@ -21,8 +21,12 @@ public:
         delete terreno;
         delete maquina;
     }
+    Celula(const Celula&) = delete;
+    Celula& operator=(const Celula&) = delete;
+
     Terreno* getTerreno() const { return terreno; }
     Maquina* getMaquina() const { return maquina; }
+
     void setTerreno(Terreno* t) {
         if (terreno != nullptr) delete terreno;
         terreno = t;
@@ -41,6 +45,11 @@ public:
             return terreno->getCaracter();
         }
         return ' ';
+    }
+    Maquina* removerMaquina() {
+        Maquina* temp = maquina;
+        maquina = nullptr;
+        return temp;
     }
 };
 #endif //TP_MARS_FACTORY_GRELHA_H
