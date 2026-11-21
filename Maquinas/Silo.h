@@ -1,16 +1,32 @@
-//
-// Created by guilh on 16/10/2026.
-//
-
 #ifndef TP_MARS_FACTORY_SILO_H
 #define TP_MARS_FACTORY_SILO_H
+
 #include "Maquina.h"
-#include "../Utils/Settings.h"
 
 class Silo : public Maquina {
+private:
+    Item** itens;
+    int numItens;
+
+    void limparItens();
+    Item* removerMaisAntigo();
+
 public:
-    Silo() { setCusto(Settings::silo_custo); }
-    char getCaracter() const override { return 'S'; }
-    void opera() override;
+    Silo();
+    Silo(const Silo& outro);
+    Silo& operator=(const Silo& outro);
+    ~Silo() override;
+
+    int getNumItens() const;
+
+    char getCaracter() const override;
+    std::string getNomeTipo() const override;
+    std::string getInfoDetalhada(int maxItens = -1) const override;
+
+    bool aceitaItem(const Item* item) const override;
+    bool recebeItem(Item* item) override;
+    void novoInstante() override;
+    void opera(Fabrica& fabrica, Celula* celulaAtual, Celula* celulaDestino) override;
 };
-#endif //TP_MARS_FACTORY_SILO_H
+
+#endif // TP_MARS_FACTORY_SILO_H

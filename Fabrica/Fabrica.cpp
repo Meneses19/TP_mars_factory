@@ -282,14 +282,36 @@ int Fabrica::contarMaquinas() const {
 }
 void Fabrica::avancaInstante() {
     instanteAtual++;
+
+    // Fase 1: repor flags de movimento antes das maquinas atuarem
     for (int i = 0; i < linhas; ++i) {
         for (int j = 0; j < colunas; ++j) {
             Maquina* m = mapa[i][j]->getMaquina();
             if (m != nullptr) {
-                m->opera();
+                m->novoInstante();
             }
         }
     }
+
+    // Fase 2: calcular celula de destino e executar a atuacao de cada maquina
+    for (int i = 0; i < linhas; ++i) {
+        for (int j = 0; j < colunas; ++j) {
+            Maquina* m = mapa[i][j]->getMaquina();
+            if (m != nullptr) {
+                int dl = i;
+                int dc = j;
+                char dir = m->getDirecaoSaida();
+                if (dir == 'c') dl--;
+                else if (dir == 'b') dl++;
+                else if (dir == 'e') dc--;
+                else if (dir == 'd') dc++;
+
+                Celula* destino = getCelula(dl, dc);
+                m->opera(*this, mapa[i][j], destino);
+            }
+        }
+    }
+
     ultimoEvento = "Avancou para instante " + to_string(instanteAtual);
 }
 void Fabrica::avancarInstantes(int n) {

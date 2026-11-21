@@ -1,18 +1,28 @@
-//
-// Created by guilh on 16/10/2026.
-//
-
 #ifndef TP_MARS_FACTORY_ITEM_H
 #define TP_MARS_FACTORY_ITEM_H
 
+#include <string>
+
 class Item {
 private:
+    std::string nome;
     char caracter;
+    int valor;
+    bool movidoNesteInstante;
+
 public:
-    Item(char c) : caracter(c) {}
+    Item(const std::string& nome, char caracter, int valor);
     virtual ~Item() = default;
-    char getCaracter() const { return caracter; }
-    virtual Item* transforma() = 0;
+
+    std::string getNome() const;
+    char getCaracter() const;
+    int getValor() const;
+
+    bool foiMovidoNesteInstante() const;
+    void setMovidoNesteInstante(bool movido);
+
+    virtual Item* clone() const = 0;
+    virtual Item* transforma() const;
 };
 
-#endif //TP_MARS_FACTORY_ITEM_H
+#endif // TP_MARS_FACTORY_ITEM_H

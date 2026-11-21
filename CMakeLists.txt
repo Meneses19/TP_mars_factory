@@ -70,4 +70,6 @@ add_executable(TP_mars_factory
         Items/Gelo.cpp
         Items/Gelo.h
         Items/SilicioPuro.cpp
-        Items/SilicioPuro.h)
+        Items/SilicioPuro.h
+        Items/PlacaFerro.h
+        Items/PlacaFerro.cpp)

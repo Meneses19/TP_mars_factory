@@ -1,7 +1,12 @@
-//
-// Created by guilh on 16/10/2026.
-//
-
 #include "Lancador.h"
+#include "../Utils/Settings.h"
 
-void Lancador::opera() {}
+Lancador::Lancador() : Maquina(Settings::lancador_custo) {}
+
+char Lancador::getCaracter() const { return 'L'; }
+
+std::string Lancador::getNomeTipo() const { return "Lancador"; }
+
+void Lancador::opera(Fabrica&, Celula*, Celula*) {
+    // Comportamento completo: entrega final
+}

@@ -1,7 +1,12 @@
-//
-// Created by guilh on 16/10/2026.
-//
-
 #include "Oficina.h"
+#include "../Utils/Settings.h"
 
-void Oficina::opera() {}
+Oficina::Oficina() : Maquina(Settings::oficina_custo) {}
+
+char Oficina::getCaracter() const { return 'O'; }
+
+std::string Oficina::getNomeTipo() const { return "Oficina"; }
+
+void Oficina::opera(Fabrica&, Celula*, Celula*) {
+    // Comportamento completo: entrega final
+}

@@ -1,25 +1,15 @@
-//
-// Created by guilh on 16/10/2026.
-//
-
+// Maquinas/Transportador.h
 #ifndef TP_MARS_FACTORY_TRANSPORTADOR_H
 #define TP_MARS_FACTORY_TRANSPORTADOR_H
+
 #include "Maquina.h"
-#include "../Utils/Settings.h"
 
 class Transportador : public Maquina {
 public:
-    Transportador() { setCusto(Settings::transportador_custo); }
-    char getCaracter() const override {
-        // A lógica real dependerá de estar vazio ou com item
-        switch(getDirecaoSaida()) {
-            case 'c': return '^';
-            case 'b': return 'v';
-            case 'e': return '<';
-            case 'd': return '>';
-            default: return '?';
-        }
-    }
-    void opera() override;
+    Transportador();
+    char getCaracter() const override;
+    std::string getNomeTipo() const override;
+    void opera(Fabrica& fabrica, Celula* celulaAtual, Celula* celulaDestino) override;
 };
-#endif //TP_MARS_FACTORY_TRANSPORTADOR_H
+
+#endif // TP_MARS_FACTORY_TRANSPORTADOR_H

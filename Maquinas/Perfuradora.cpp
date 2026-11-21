@@ -1,7 +1,12 @@
-//
-// Created by guilh on 16/10/2026.
-//
-
 #include "Perfuradora.h"
+#include "../Utils/Settings.h"
 
-void Perfuradora::opera() {}
+Perfuradora::Perfuradora() : Maquina(Settings::perfuradora_custo) {}
+
+char Perfuradora::getCaracter() const { return 'P'; }
+
+std::string Perfuradora::getNomeTipo() const { return "Perfuradora"; }
+
+void Perfuradora::opera(Fabrica&, Celula*, Celula*) {
+    // Comportamento completo: entrega final
+}

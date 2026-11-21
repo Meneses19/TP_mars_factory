@@ -1,3 +1,9 @@
-//
-// Created by guilh on 26/10/2026.
-//
+#include "Gelo.h"
+#include "Agua.h"
+#include "../Utils/Settings.h"
+
+Gelo::Gelo() : Item("Gelo", 'g', Settings::valor_gelo) {}
+
+Item* Gelo::clone() const { return new Gelo(*this); }
+
+Item* Gelo::transforma() const { return new Agua(); }

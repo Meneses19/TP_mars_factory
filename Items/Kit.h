@@ -1,14 +1,12 @@
-//
-// Created by guilh on 26/10/2026.
-//
-
 #ifndef TP_MARS_FACTORY_KIT_H
 #define TP_MARS_FACTORY_KIT_H
+
+#include "Item.h"
+
 class Kit : public Item {
 public:
-    Kit() : Item('k') {}
-    Item* transforma() override {
-        return nullptr; // retorna new Kit()
-    }
+    Kit();
+    Item* clone() const override;
 };
-#endif //TP_MARS_FACTORY_KIT_H
+
+#endif // TP_MARS_FACTORY_KIT_H
