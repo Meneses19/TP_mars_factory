@@ -1,32 +1,14 @@
-compra P AC b
-compra R BC b
-compra P CA d
-compra P DB c
-compra R CB d
-compra O CC d
-compra L CD d
-compra T CE d
+fabrica 8 10
+compra p ab d
+compra t ac d
+contrata Alice
+atribui 1 ab
+grava base
+avanca 6
 estado
-
-melhora CC
-melhora CC
-melhora CD
-melhora AC
-melhora BC
-melhora CE
-melhora AA
-lposicao CC
-lposicao CD
-lposicao AC
-
-avanca 50
+recupera base
 estado
-
-vende CE
-vende CD
-compra S CD d
-compra L CE d
-melhora CD
-lposicao CD
-avanca 40
-estado
+lposicao ab 1
+ajuda compra
+ajuda grava
+fim

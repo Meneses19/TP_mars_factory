@@ -1,12 +1,14 @@
 //
 // Created by guilh on 16/10/2026.
 //
-
+// Comandos/ComandosFabrica.cpp
 #include "ComandosFabrica.h"
 #include "../Fabrica/Fabrica.h"
 #include "../Utils/Settings.h"
+#include "../Utils/Simulador.h"
 #include <iostream>
 
+using namespace std;
 bool ComandoFabrica::executa(Fabrica& fabrica, const vector<string>& args) {
     if (args.size() != 3) {
         cout << "Erro: Faltam argumentos. Uso correto: fabrica <linhas> <colunas>\n";
@@ -25,10 +27,10 @@ bool ComandoFabrica::executa(Fabrica& fabrica, const vector<string>& args) {
     if (nl < 1 || nl > Settings::fabrica_max_linhas ||
         nc < 1 || nc > Settings::fabrica_max_colunas) {
         cout << "Erro: Dimensoes invalidas. Use valores entre 1 e "
-                  << Settings::fabrica_max_linhas << "x"
-                  << Settings::fabrica_max_colunas << ".\n";
+             << Settings::fabrica_max_linhas << "x"
+             << Settings::fabrica_max_colunas << ".\n";
         return true;
-        }
+    }
     if (fabrica.criar(nl, nc)) {
         cout << "Fabrica criada com " << nl << "x" << nc << ".\n";
     }
@@ -82,29 +84,34 @@ bool ComandoLPosicao::executa(Fabrica& fabrica, const vector<string>& args) {
         cout << "Erro: Coordenadas invalidas (use duas letras, ex: AB).\n";
         return true;
     }
-    int n = -1;
+    int raio = 0;
     if (args.size() == 3) {
-        if (!Comando::lerInteiro(args[2], n) || n < 1) {
-            cout << "Erro: O parametro n tem de ser um inteiro >= 1.\n";
+        if (!Comando::lerInteiro(args[2], raio) || raio < 0) {
+            cout << "Erro: O parametro n tem de ser um inteiro >= 0.\n";
             return true;
         }
     }
-    cout << fabrica.obterInfoPosicao(l, c, n);
+    cout << fabrica.obterInfoPosicao(l, c, raio);
     return true;
 }
-bool ComandoGrava::executa(Fabrica& fabrica, const vector<string>& args) {
+bool ComandoGrava::executa(Fabrica&, const vector<string>& args) {
     if (args.size() != 2) {
         cout << "Erro: Uso correto: " << getSintaxe() << '\n';
         return true;
     }
-    cout << "Comando 'grava' validado (funcionalidade ativa apenas na Entrega Final).\n";
+    simulador.gravarEstado(args[1]);
+    cout << "Estado atual gravado em memoria com o nome '" << args[1] << "'.\n";
     return true;
 }
-bool ComandoRecupera::executa(Fabrica& fabrica, const vector<string>& args) {
+bool ComandoRecupera::executa(Fabrica&, const vector<string>& args) {
     if (args.size() != 2) {
         cout << "Erro: Uso correto: " << getSintaxe() << '\n';
         return true;
     }
-    cout << "Comando 'recupera' validado (funcionalidade ativa apenas na Entrega Final).\n";
+    if (simulador.recuperarEstado(args[1])) {
+        cout << "Estado '" << args[1] << "' recuperado com sucesso (engenheiros libertados).\n";
+    } else {
+        cout << "Erro: Nao existe nenhuma gravacao com o nome '" << args[1] << "'.\n";
+    }
     return true;
 }

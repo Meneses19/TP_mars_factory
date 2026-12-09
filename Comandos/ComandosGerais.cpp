@@ -11,7 +11,7 @@ bool ComandoFim::executa(Fabrica& fabrica, const vector<string>& args) {
     cout << "A encerrar o simulador...\n";
     return false;
 }
-bool ComandoAjuda::executa(Fabrica& fabrica, const vector<string>& args) {
+bool ComandoAjuda::executa(Fabrica&, const vector<string>& args) {
     if (args.size() > 2) {
         cout << "Erro: Uso correto: " << getSintaxe() << '\n';
         return true;
@@ -21,14 +21,18 @@ bool ComandoAjuda::executa(Fabrica& fabrica, const vector<string>& args) {
         for (const Comando* cmd : comandosDisponiveis) {
             cout << "  " << cmd->getSintaxe() << " - " << cmd->getDescricao() << '\n';
         }
-        cout << '\n';
+        cout << "\nUse 'ajuda <comando>' para ver detalhes completos.\n\n";
         return true;
     }
     const string& alvo = args[1];
     for (const Comando* cmd : comandosDisponiveis) {
         if (cmd->getNome() == alvo) {
-            cout << "Sintaxe:   " << cmd->getSintaxe() << '\n'
-                      << "Descricao: " << cmd->getDescricao() << '\n';
+            cout << "\n--- Ajuda: " << cmd->getNome() << " ---\n"
+                 << "Sintaxe:    " << cmd->getSintaxe() << '\n'
+                 << "Parametros: " << cmd->getParametros() << '\n'
+                 << "Efeito:     " << cmd->getEfeito() << '\n'
+                 << "Falha se:   " << cmd->getCondicoesFalha() << '\n'
+                 << "Exemplo:    " << cmd->getExemplo() << "\n\n";
             return true;
         }
     }

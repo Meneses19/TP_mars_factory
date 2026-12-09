@@ -1,13 +1,13 @@
 //
 // Created by guilh on 16/10/2026.
 //
-
 #ifndef TP_MARS_FACTORY_GRELHA_H
 #define TP_MARS_FACTORY_GRELHA_H
 
 #include "Terreno.h"
 #include "../Maquinas/Maquina.h"
 
+using namespace std;
 class Celula {
 private:
     int linha;
@@ -17,13 +17,16 @@ private:
 public:
     Celula(int l, int c, Terreno* t = nullptr)
         : linha(l), coluna(c), terreno(t), maquina(nullptr) {}
+    Celula(const Celula& outro)
+        : linha(outro.linha),
+          coluna(outro.coluna),
+          terreno(outro.terreno != nullptr ? outro.terreno->clone() : nullptr),
+          maquina(outro.maquina != nullptr ? outro.maquina->clone() : nullptr) {}
+    Celula& operator=(const Celula&) = delete;
     ~Celula() {
         delete terreno;
         delete maquina;
     }
-    Celula(const Celula&) = delete;
-    Celula& operator=(const Celula&) = delete;
-
     Terreno* getTerreno() const { return terreno; }
     Maquina* getMaquina() const { return maquina; }
 
@@ -52,4 +55,4 @@ public:
         return temp;
     }
 };
-#endif //TP_MARS_FACTORY_GRELHA_H
+#endif // TP_MARS_FACTORY_GRELHA_H

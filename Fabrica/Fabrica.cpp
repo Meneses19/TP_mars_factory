@@ -19,14 +19,12 @@
 #include <ctime>
 #include <fstream>
 #include <sstream>
-
 Fabrica::Fabrica()
     : linhas(0),
       colunas(0),
-      creditos(Settings::fabrica_creditos_iniciais),
+      creditos(0),
       instanteAtual(0),
       criada(false),
-      ultimoEvento("Nenhum"),
       enviadosFerro(0),
       enviadosSilicioBruto(0),
       enviadosGelo(0),
@@ -34,8 +32,70 @@ Fabrica::Fabrica()
       enviadosSilicioPuro(0),
       enviadosAgua(0),
       enviadosKit(0),
-      proximoIdEngenheiro(1){
-    srand(static_cast<unsigned int>(time(nullptr)));
+      ultimoEvento("Aguardando criacao"),
+      proximoIdEngenheiro(1) {}
+Fabrica::Fabrica(const Fabrica& outro)
+    : linhas(outro.linhas),
+      colunas(outro.colunas),
+      creditos(outro.creditos),
+      instanteAtual(outro.instanteAtual),
+      criada(outro.criada),
+      enviadosFerro(outro.enviadosFerro),
+      enviadosSilicioBruto(outro.enviadosSilicioBruto),
+      enviadosGelo(outro.enviadosGelo),
+      enviadosPlacaFerro(outro.enviadosPlacaFerro),
+      enviadosSilicioPuro(outro.enviadosSilicioPuro),
+      enviadosAgua(outro.enviadosAgua),
+      enviadosKit(outro.enviadosKit),
+      ultimoEvento(outro.ultimoEvento),
+      engenheiros(outro.engenheiros),
+      proximoIdEngenheiro(outro.proximoIdEngenheiro) {
+    mapa.resize(linhas);
+    for (int i = 0; i < linhas; ++i) {
+        mapa[i].resize(colunas, nullptr);
+        for (int j = 0; j < colunas; ++j) {
+            if (outro.mapa[i][j] != nullptr) {
+                mapa[i][j] = new Celula(*outro.mapa[i][j]);
+            }
+        }
+    }
+}
+void Fabrica::swap(Fabrica& outro) noexcept {
+    using std::swap;
+    swap(mapa, outro.mapa);
+    swap(linhas, outro.linhas);
+    swap(colunas, outro.colunas);
+    swap(creditos, outro.creditos);
+    swap(instanteAtual, outro.instanteAtual);
+    swap(criada, outro.criada);
+    swap(enviadosFerro, outro.enviadosFerro);
+    swap(enviadosSilicioBruto, outro.enviadosSilicioBruto);
+    swap(enviadosGelo, outro.enviadosGelo);
+    swap(enviadosPlacaFerro, outro.enviadosPlacaFerro);
+    swap(enviadosSilicioPuro, outro.enviadosSilicioPuro);
+    swap(enviadosAgua, outro.enviadosAgua);
+    swap(enviadosKit, outro.enviadosKit);
+    swap(ultimoEvento, outro.ultimoEvento);
+    swap(engenheiros, outro.engenheiros);
+    swap(proximoIdEngenheiro, outro.proximoIdEngenheiro);
+}
+Fabrica& Fabrica::operator=(Fabrica outro) {
+    swap(outro);
+    return *this;
+}
+void Fabrica::libertarTodosEngenheiros() {
+    for (Engenheiro& eng : engenheiros) {
+        eng.libertar();
+    }
+    for (int i = 0; i < linhas; ++i) {
+        for (int j = 0; j < colunas; ++j) {
+            Maquina* m = mapa[i][j]->getMaquina();
+            if (m != nullptr) {
+                m->limparEngenheiros();
+            }
+        }
+    }
+    ultimoEvento = "Estado recuperado (engenheiros livres)";
 }
 Fabrica::~Fabrica() {
     limparMapa();
@@ -390,21 +450,30 @@ string Fabrica::obterEstado() const {
         << "  Kit de Habitat (k):   " << enviadosKit << '\n';
     return oss.str();
 }
-string Fabrica::obterInfoPosicao(int l, int c, int maxItens) const {
-    Celula* cel = getCelula(l, c);
-    if (cel == nullptr) {
+string Fabrica::obterInfoPosicao(int l, int c, int raio) const {
+    if (getCelula(l, c) == nullptr) {
         return "Erro: Posicao fora dos limites da fabrica.\n";
     }
-    char coordL = static_cast<char>('A' + l);
-    char coordC = static_cast<char>('A' + c);
+    int r = max(0, raio);
+    int lMin = max(0, l - r);
+    int lMax = min(linhas - 1, l + r);
+    int cMin = max(0, c - r);
+    int cMax = min(colunas - 1, c + r);
     ostringstream oss;
-    oss << "\n--- Posicao " << coordL << coordC << " ---\n"
-        << "Terreno: " << cel->getTerreno()->getDescricao() << '\n';
-    Maquina* m = cel->getMaquina();
-    if (m != nullptr) {
-        oss << "Maquina: " << m->getInfoDetalhada(maxItens) << '\n';
-    } else {
-        oss << "Maquina: Nenhuma\n";
+    for (int i = lMin; i <= lMax; ++i) {
+        for (int j = cMin; j <= cMax; ++j) {
+            Celula* cel = mapa[i][j];
+            char coordL = static_cast<char>('A' + i);
+            char coordC = static_cast<char>('A' + j);
+            oss << "\n--- Posicao " << coordL << coordC << " ---\n"
+                << "Terreno: " << cel->getTerreno()->getDescricao() << '\n';
+            Maquina* m = cel->getMaquina();
+            if (m != nullptr) {
+                oss << "Maquina: " << m->getInfoDetalhada(-1) << '\n';
+            } else {
+                oss << "Maquina: Nenhuma\n";
+            }
+        }
     }
     return oss.str();
 }

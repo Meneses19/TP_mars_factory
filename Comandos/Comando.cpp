@@ -3,6 +3,7 @@
 #include <cctype>
 #include <sstream>
 
+using namespace std;
 bool Comando::lerInteiro(const string& texto, int& valor) {
     istringstream iss(texto);
     iss >> valor;
@@ -19,7 +20,7 @@ bool Comando::lerCoordenadas(const string& texto, int& linha, int& coluna) {
 }
 bool Comando::lerDirecao(const string& texto, char& dir) {
     if (texto.size() != 1) return false;
-    char d = texto[0];
+    char d = static_cast<char>(tolower(static_cast<unsigned char>(texto[0])));
     if (d != 'c' && d != 'b' && d != 'e' && d != 'd') return false;
     dir = d;
     return true;

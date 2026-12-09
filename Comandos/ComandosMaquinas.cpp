@@ -1,23 +1,26 @@
 //
 // Created by guilh on 16/10/2026.
 //
+// Comandos/ComandosMaquinas.cpp
 #include "ComandosMaquinas.h"
 #include "../Fabrica/Fabrica.h"
+#include <cctype>
 #include <iostream>
 
+using namespace std;
 bool ComandoCompra::executa(Fabrica& fabrica, const vector<string>& args) {
     if (args.size() != 4) {
         cout << "Erro: Uso correto: " << getSintaxe() << '\n';
         return true;
     }
     if (args[1].size() != 1) {
-        cout << "Erro: Tipo de maquina invalido (use P, T, R, O, S ou L).\n";
+        cout << "Erro: Tipo de maquina invalido (use p, t, r, o, s ou l).\n";
         return true;
     }
-    char tipo = args[1][0];
+    char tipo = static_cast<char>(toupper(static_cast<unsigned char>(args[1][0])));
     if (tipo != 'P' && tipo != 'T' && tipo != 'R' &&
         tipo != 'O' && tipo != 'S' && tipo != 'L') {
-        cout << "Erro: Tipo de maquina invalido (use P, T, R, O, S ou L).\n";
+        cout << "Erro: Tipo de maquina invalido (use p, t, r, o, s ou l).\n";
         return true;
     }
     int l = 0;

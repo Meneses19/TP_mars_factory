@@ -7,11 +7,14 @@
 #include <iostream>
 #include <sstream>
 
+using namespace std;
+
 Simulador::Simulador() : profundidadeExecuta(0) {
     registarComandos();
 }
 
 Simulador::~Simulador() {
+    libertarGravacoes();
     libertarComandos();
 }
 
@@ -28,8 +31,8 @@ void Simulador::registarComandos() {
     comandos.push_back(new ComandoDespede());
     comandos.push_back(new ComandoEstado());
     comandos.push_back(new ComandoLPosicao());
-    comandos.push_back(new ComandoGrava());
-    comandos.push_back(new ComandoRecupera());
+    comandos.push_back(new ComandoGrava(*this));
+    comandos.push_back(new ComandoRecupera(*this));
     comandos.push_back(new ComandoExecuta(*this));
     comandos.push_back(new ComandoAjuda(comandos));
     comandos.push_back(new ComandoFim());
@@ -39,6 +42,30 @@ void Simulador::libertarComandos() {
         delete cmd;
     }
     comandos.clear();
+}
+void Simulador::libertarGravacoes() {
+    for (auto& par : gravacoes) {
+        delete par.second;
+    }
+    gravacoes.clear();
+}
+void Simulador::gravarEstado(const string& nome) {
+    auto it = gravacoes.find(nome);
+    if (it != gravacoes.end()) {
+        delete it->second;
+        it->second = new Fabrica(fabrica);
+    } else {
+        gravacoes[nome] = new Fabrica(fabrica);
+    }
+}
+bool Simulador::recuperarEstado(const string& nome) {
+    auto it = gravacoes.find(nome);
+    if (it == gravacoes.end()) {
+        return false;
+    }
+    fabrica = *(it->second);
+    fabrica.libertarTodosEngenheiros();
+    return true;
 }
 Comando* Simulador::procurarComando(const string& nome) const {
     for (Comando* cmd : comandos) {
@@ -64,7 +91,7 @@ bool Simulador::processarLinha(const string& linha) {
         return true;
     }
     if (!fabrica.estaCriada() &&
-        args[0] != "fabrica" && args[0] != "carrega" &&
+        args[0] != "fabrica" && args[0] != "carrega" && args[0] != "recupera" &&
         args[0] != "ajuda" && args[0] != "fim" && args[0] != "executa") {
         cout << "Erro: Deve primeiro criar a fabrica ('fabrica' ou 'carrega').\n";
         return true;
