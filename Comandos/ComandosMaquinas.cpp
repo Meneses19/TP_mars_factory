@@ -94,10 +94,12 @@ bool ComandoMelhora::executa(Fabrica& fabrica, const vector<string>& args) {
         cout << "Erro: Coordenadas invalidas (ex: AB).\n";
         return true;
     }
-    if (fabrica.getCelula(l, c) == nullptr) {
-        cout << "Erro: Posicao fora dos limites da fabrica.\n";
-        return true;
+    int custoPago = 0;
+    string erro;
+    if (fabrica.melhorarMaquina(l, c, custoPago, erro)) {
+        cout << "Maquina em " << args[1] << " melhorada por " << custoPago << " creditos.\n";
+    } else {
+        cout << "Erro: " << erro << '\n';
     }
-    cout << "Comando 'melhora' validado (funcionalidade ativa apenas na Entrega Final).\n";
     return true;
 }

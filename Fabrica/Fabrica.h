@@ -61,5 +61,7 @@ public:
     bool contratarEngenheiro(const string& nome, int& idCriado, string& erro);
     bool atribuirEngenheiro(int id, int l, int c, string& erro);
     bool despedirEngenheiro(int id, string& erro);
+    void adicionarCreditos(int valor);
+    bool melhorarMaquina(int l, int c, int& custoPago, string& erro);
 };
 #endif //TP_MARS_FACTORY_FABRICA_H

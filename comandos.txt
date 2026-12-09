@@ -1,40 +1,32 @@
-carrega mapa_teste.txt
-compra P AB d
-compra R AC d
-compra O AD d
-
-contrata Alice
-contrata Bob
-contrata Carlos
+compra P AC b
+compra R BC b
+compra P CA d
+compra P DB c
+compra R CB d
+compra O CC d
+compra L CD d
+compra T CE d
 estado
 
-atribui 1 AB
-atribui 2 AB
-atribui 3 AC
-lposicao AB
+melhora CC
+melhora CC
+melhora CD
+melhora AC
+melhora BC
+melhora CE
+melhora AA
+lposicao CC
+lposicao CD
+lposicao AC
+
+avanca 50
 estado
 
-atribui 2 AD
-lposicao AB
-lposicao AD
-
-vende AD
-estado
-
-despede 3
-estado
-
-avanca 5
-estado
-
-atribui 99 AB
-atribui 2 BA
-atribui 1 AB
-despede 3
-
-compra O AE d
-compra O AF d
-compra L BB d
-estado
-avanca 5
+vende CE
+vende CD
+compra S CD d
+compra L CE d
+melhora CD
+lposicao CD
+avanca 40
 estado

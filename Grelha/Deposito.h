@@ -18,6 +18,10 @@ public:
     ~Deposito() override {
         delete materiaPrima;
     }
+    Item* clonarMateriaPrima() const {
+        if (quantidade <= 0 || materiaPrima == nullptr) return nullptr;
+        return materiaPrima->clone();
+    }
     char getCaracter() const override {
         if (quantidade <= 0) return ' ';
         if (materiaPrima == nullptr) return '?';

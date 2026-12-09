@@ -520,6 +520,38 @@ bool Fabrica::despedirEngenheiro(int id, string& erro) {
     erro = "Nao existe nenhum engenheiro com o ID " + to_string(id) + ".";
     return false;
 }
+void Fabrica::adicionarCreditos(int valor) {
+    creditos += valor;
+}
+
+bool Fabrica::melhorarMaquina(int l, int c, int& custoPago, string& erro) {
+    Celula* cel = getCelula(l, c);
+    if (cel == nullptr) {
+        erro = "Posicao fora dos limites da fabrica.";
+        return false;
+    }
+    Maquina* m = cel->getMaquina();
+    if (m == nullptr) {
+        erro = "Nao existe nenhuma maquina nessa posicao.";
+        return false;
+    }
+    if (!m->podeMelhorar(erro)) {
+        return false;
+    }
+    custoPago = m->getCustoMelhoria();
+    if (creditos < custoPago) {
+        erro = "Creditos insuficientes para melhorar esta maquina (custo: " +
+               to_string(custoPago) + ").";
+        return false;
+    }
+    creditos -= custoPago;
+    m->aplicarMelhoria();
+
+    char cl = static_cast<char>('A' + l);
+    char cc = static_cast<char>('A' + c);
+    ultimoEvento = "Maquina em [" + string(1, cl) + string(1, cc) + "] melhorada";
+    return true;
+}
 void Fabrica::limparMapa() {
     for (size_t i = 0; i < mapa.size(); ++i) {
         for (size_t j = 0; j < mapa[i].size(); ++j) {

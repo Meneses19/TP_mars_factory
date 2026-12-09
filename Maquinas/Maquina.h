@@ -14,6 +14,7 @@ private:
     int custo;
     char direcaoSaida;
     int numEngenheiros;
+    int nivelMelhoria;
 
 public:
     Maquina(int c = 0, char dir = 'd');
@@ -30,6 +31,13 @@ public:
     void removerEngenheiro();
     void limparEngenheiros();
     int getDuracaoEfetiva(int duracaoBase) const;
+
+    int getNivelMelhoria() const;
+    void incrementarNivelMelhoria();
+    virtual Maquina* clone() const = 0;
+    virtual bool podeMelhorar(string& erro) const;
+    virtual int getCustoMelhoria() const;
+    virtual void aplicarMelhoria();
 
     virtual char getCaracter() const = 0;
     virtual string getNomeTipo() const;
