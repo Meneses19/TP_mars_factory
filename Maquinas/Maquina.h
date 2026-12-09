@@ -1,8 +1,9 @@
-
 #ifndef TP_MARS_FACTORY_MAQUINA_H
 #define TP_MARS_FACTORY_MAQUINA_H
 
 #include <string>
+
+using namespace std;
 
 class Fabrica;
 class Celula;
@@ -11,7 +12,8 @@ class Item;
 class Maquina {
 private:
     int custo;
-    char direcaoSaida; // 'c', 'b', 'e', 'd'
+    char direcaoSaida;
+    int numEngenheiros;
 
 public:
     Maquina(int c = 0, char dir = 'd');
@@ -23,9 +25,15 @@ public:
     char getDirecaoSaida() const;
     void setDirecaoSaida(char d);
 
+    int getNumEngenheiros() const;
+    void adicionarEngenheiro();
+    void removerEngenheiro();
+    void limparEngenheiros();
+    int getDuracaoEfetiva(int duracaoBase) const;
+
     virtual char getCaracter() const = 0;
-    virtual std::string getNomeTipo() const;
-    virtual std::string getInfoDetalhada(int maxItens = -1) const;
+    virtual string getNomeTipo() const;
+    virtual string getInfoDetalhada(int maxItens = -1) const;
 
     virtual bool aceitaItem(const Item* item) const;
     virtual bool recebeItem(Item* item);

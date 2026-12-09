@@ -9,10 +9,13 @@
 #include <vector>
 #include "../Grelha/Celula.h"
 #include "../Utils/Ecra.h"
+#include "../Engenheiros/Engenheiro.h"
 using namespace std;
 class Fabrica {
 private:
     vector<vector<Celula *> > mapa;
+    vector<Engenheiro> engenheiros;
+    int proximoIdEngenheiro;
     int linhas;
     int colunas;
     int creditos;
@@ -55,5 +58,8 @@ public:
     string obterInfoPosicao(int l, int c, int maxItens) const;
     void desenhar(Ecra& ecra) const;
     void limparMapa();
+    bool contratarEngenheiro(const string& nome, int& idCriado, string& erro);
+    bool atribuirEngenheiro(int id, int l, int c, string& erro);
+    bool despedirEngenheiro(int id, string& erro);
 };
 #endif //TP_MARS_FACTORY_FABRICA_H

@@ -33,7 +33,8 @@ Fabrica::Fabrica()
       enviadosPlacaFerro(0),
       enviadosSilicioPuro(0),
       enviadosAgua(0),
-      enviadosKit(0) {
+      enviadosKit(0),
+      proximoIdEngenheiro(1){
     srand(static_cast<unsigned int>(time(nullptr)));
 }
 Fabrica::~Fabrica() {
@@ -55,6 +56,8 @@ bool Fabrica::criar(int l, int c) {
     linhas = l;
     colunas = c;
     creditos = Settings::fabrica_creditos_iniciais;
+    engenheiros.clear();
+    proximoIdEngenheiro = 1;
     instanteAtual = 0;
     ultimoEvento = "Fabrica inicializada";
     criada = true;
@@ -113,6 +116,8 @@ bool Fabrica::carregarDeFicheiro(const string& nomeFicheiro, string& erro) {
     linhas = nl;
     colunas = nc;
     creditos = Settings::fabrica_creditos_iniciais;
+    engenheiros.clear();
+    proximoIdEngenheiro = 1;
     instanteAtual = 0;
     ultimoEvento = "Carregada de ficheiro";
     criada = true;
@@ -194,6 +199,11 @@ bool Fabrica::venderMaquina(int l, int c, int& valorRecebido, string& erro) {
     valorRecebido = (removida->getCusto() * Settings::maquina_percentagem_venda) / 100;
     creditos += valorRecebido;
     ultimoEvento = "Maquina " + string(1, removida->getCaracter()) + " vendida";
+    for (Engenheiro& eng : engenheiros) {
+        if (eng.estaAtribuidoA(l, c)) {
+            eng.libertar();
+        }
+    }
     delete removida;
     return true;
 }
@@ -282,8 +292,6 @@ int Fabrica::contarMaquinas() const {
 }
 void Fabrica::avancaInstante() {
     instanteAtual++;
-
-    // Fase 1: repor flags de movimento antes das maquinas atuarem
     for (int i = 0; i < linhas; ++i) {
         for (int j = 0; j < colunas; ++j) {
             Maquina* m = mapa[i][j]->getMaquina();
@@ -292,8 +300,6 @@ void Fabrica::avancaInstante() {
             }
         }
     }
-
-    // Fase 2: calcular celula de destino e executar a atuacao de cada maquina
     for (int i = 0; i < linhas; ++i) {
         for (int j = 0; j < colunas; ++j) {
             Maquina* m = mapa[i][j]->getMaquina();
@@ -311,8 +317,23 @@ void Fabrica::avancaInstante() {
             }
         }
     }
-
     ultimoEvento = "Avancou para instante " + to_string(instanteAtual);
+    if (!engenheiros.empty()) {
+        int totalSalarios = static_cast<int>(engenheiros.size()) * Settings::engenheiro_salario;
+        creditos -= totalSalarios;
+        if (creditos <= 0) {
+            for (int i = 0; i < linhas; ++i) {
+                for (int j = 0; j < colunas; ++j) {
+                    Maquina* m = mapa[i][j]->getMaquina();
+                    if (m != nullptr) {
+                        m->limparEngenheiros();
+                    }
+                }
+            }
+            engenheiros.clear();
+            ultimoEvento += " | Sem creditos: engenheiros abandonaram!";
+        }
+    }
 }
 void Fabrica::avancarInstantes(int n) {
     for (int k = 0; k < n; ++k) {
@@ -334,8 +355,15 @@ string Fabrica::obterEstado() const {
         << "Instante:    " << instanteAtual << '\n'
         << "Dimensoes:   " << linhas << "x" << colunas << '\n'
         << "Creditos:    " << creditos << '\n'
-        << "Engenheiros: 0\n"
-        << "Maquinas (" << contarMaquinas() << "):\n";
+        << "Engenheiros (" << engenheiros.size() << "):\n";
+    if (engenheiros.empty()) {
+        oss << "  (nenhum engenheiro contratado)\n";
+    } else {
+        for (const Engenheiro& eng : engenheiros) {
+            oss << "  " << eng.getDescricao() << '\n';
+        }
+    }
+    oss << "Maquinas (" << contarMaquinas() << "):\n";
     bool temMaquinas = false;
     for (int i = 0; i < linhas; ++i) {
         for (int j = 0; j < colunas; ++j) {
@@ -351,6 +379,7 @@ string Fabrica::obterEstado() const {
     if (!temMaquinas) {
         oss << "  (nenhuma maquina instalada)\n";
     }
+
     oss << "Itens enviados para a Terra:\n"
         << "  Minerio de Ferro (f): " << enviadosFerro << '\n'
         << "  Silicio Bruto (S):    " << enviadosSilicioBruto << '\n'
@@ -410,12 +439,86 @@ void Fabrica::desenhar(Ecra& ecra) const {
         ecra.posicionarCursor(4, margemPainel + 2);
         ecra.escrever("Maquinas: " + to_string(contarMaquinas()));
         ecra.posicionarCursor(5, margemPainel + 2);
-        ecra.escrever("Engenheiros: 0");
+        ecra.escrever("Engenheiros: " + to_string(engenheiros.size()));
         ecra.posicionarCursor(7, margemPainel + 2);
         ecra.escrever("No ultimo instante:");
         ecra.posicionarCursor(8, margemPainel + 2);
         ecra.escrever(ultimoEvento.substr(0, static_cast<size_t>(larguraPainel - 4)));
     }
+}
+bool Fabrica::contratarEngenheiro(const string& nome, int& idCriado, string& erro) {
+    if (creditos < Settings::engenheiro_custo_contratacao) {
+        erro = "Creditos insuficientes para contratar um engenheiro.";
+        return false;
+    }
+    creditos -= Settings::engenheiro_custo_contratacao;
+    idCriado = proximoIdEngenheiro++;
+    engenheiros.emplace_back(idCriado, nome);
+    ultimoEvento = "Engenheiro #" + to_string(idCriado) + " (" + nome + ") contratado";
+    return true;
+}
+
+bool Fabrica::atribuirEngenheiro(int id, int l, int c, string& erro) {
+    Celula* cel = getCelula(l, c);
+    if (cel == nullptr) {
+        erro = "Posicao fora dos limites da fabrica.";
+        return false;
+    }
+    Maquina* destino = cel->getMaquina();
+    if (destino == nullptr) {
+        erro = "Nao existe nenhuma maquina nessa posicao.";
+        return false;
+    }
+
+    Engenheiro* alvo = nullptr;
+    for (Engenheiro& eng : engenheiros) {
+        if (eng.getId() == id) {
+            alvo = &eng;
+            break;
+        }
+    }
+    if (alvo == nullptr) {
+        erro = "Nao existe nenhum engenheiro com o ID " + to_string(id) + ".";
+        return false;
+    }
+    if (alvo->estaAtribuidoA(l, c)) {
+        erro = "O engenheiro ja esta atribuido a essa maquina.";
+        return false;
+    }
+
+    if (alvo->estaAtribuido()) {
+        Celula* celAnterior = getCelula(alvo->getLinhaMaquina(), alvo->getColunaMaquina());
+        if (celAnterior != nullptr && celAnterior->getMaquina() != nullptr) {
+            celAnterior->getMaquina()->removerEngenheiro();
+        }
+    }
+
+    alvo->atribuir(l, c);
+    destino->adicionarEngenheiro();
+
+    char cl = static_cast<char>('A' + l);
+    char cc = static_cast<char>('A' + c);
+    ultimoEvento = "Engenheiro #" + to_string(id) + " atribuido a [" + string(1, cl) + string(1, cc) + "]";
+    return true;
+}
+
+bool Fabrica::despedirEngenheiro(int id, string& erro) {
+    for (size_t i = 0; i < engenheiros.size(); ++i) {
+        if (engenheiros[i].getId() == id) {
+            if (engenheiros[i].estaAtribuido()) {
+                Celula* cel = getCelula(engenheiros[i].getLinhaMaquina(), engenheiros[i].getColunaMaquina());
+                if (cel != nullptr && cel->getMaquina() != nullptr) {
+                    cel->getMaquina()->removerEngenheiro();
+                }
+            }
+            string nome = engenheiros[i].getNome();
+            engenheiros.erase(engenheiros.begin() + static_cast<ptrdiff_t>(i));
+            ultimoEvento = "Engenheiro #" + to_string(id) + " (" + nome + ") despedido";
+            return true;
+        }
+    }
+    erro = "Nao existe nenhum engenheiro com o ID " + to_string(id) + ".";
+    return false;
 }
 void Fabrica::limparMapa() {
     for (size_t i = 0; i < mapa.size(); ++i) {

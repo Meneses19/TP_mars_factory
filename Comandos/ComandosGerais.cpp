@@ -35,7 +35,6 @@ bool ComandoAjuda::executa(Fabrica& fabrica, const vector<string>& args) {
     cout << "Erro: Comando '" << alvo << "' desconhecido.\n";
     return true;
 }
-
 bool ComandoExecuta::executa(Fabrica& fabrica, const vector<string>& args) {
     if (args.size() != 2) {
         cout << "Erro: Uso correto: " << getSintaxe() << '\n';

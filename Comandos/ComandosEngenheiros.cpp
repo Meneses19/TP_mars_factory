@@ -3,14 +3,23 @@
 //
 #include "ComandosEngenheiros.h"
 #include "../Fabrica/Fabrica.h"
+#include "../Utils/Settings.h"
 #include <iostream>
 
 bool ComandoContrata::executa(Fabrica& fabrica, const vector<string>& args) {
-    if (args.size() != 1) {
+    if (args.size() != 2) {
         cout << "Erro: Uso correto: " << getSintaxe() << '\n';
         return true;
     }
-    cout << "Comando 'contrata' validado (funcionalidade ativa apenas na Entrega Final).\n";
+    int idCriado = 0;
+    string erro;
+    if (fabrica.contratarEngenheiro(args[1], idCriado, erro)) {
+        cout << "Engenheiro '" << args[1] << "' contratado com ID " << idCriado
+             << " (custo: " << Settings::engenheiro_custo_contratacao
+             << " creditos, salario: " << Settings::engenheiro_salario << "/instante).\n";
+    } else {
+        cout << "Erro: " << erro << '\n';
+    }
     return true;
 }
 bool ComandoAtribui::executa(Fabrica& fabrica, const vector<string>& args) {
@@ -29,11 +38,12 @@ bool ComandoAtribui::executa(Fabrica& fabrica, const vector<string>& args) {
         cout << "Erro: Coordenadas invalidas (ex: AB).\n";
         return true;
     }
-    if (fabrica.getCelula(l, c) == nullptr) {
-        cout << "Erro: Posicao fora dos limites da fabrica.\n";
-        return true;
+    string erro;
+    if (fabrica.atribuirEngenheiro(id, l, c, erro)) {
+        cout << "Engenheiro #" << id << " atribuido a maquina em " << args[2] << ".\n";
+    } else {
+        cout << "Erro: " << erro << '\n';
     }
-    cout << "Comando 'atribui' validado (funcionalidade ativa apenas na Entrega Final).\n";
     return true;
 }
 bool ComandoDespede::executa(Fabrica& fabrica, const vector<string>& args) {
@@ -46,6 +56,11 @@ bool ComandoDespede::executa(Fabrica& fabrica, const vector<string>& args) {
         cout << "Erro: O identificador do engenheiro tem de ser um inteiro >= 1.\n";
         return true;
     }
-    cout << "Comando 'despede' validado (funcionalidade ativa apenas na Entrega Final).\n";
+    string erro;
+    if (fabrica.despedirEngenheiro(id, erro)) {
+        cout << "Engenheiro #" << id << " despedido.\n";
+    } else {
+        cout << "Erro: " << erro << '\n';
+    }
     return true;
 }

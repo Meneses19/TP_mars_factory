@@ -1,24 +1,32 @@
-
 #include "Maquina.h"
+#include "../Utils/Settings.h"
+#include <algorithm>
 
-Maquina::Maquina(int c, char dir) : custo(c), direcaoSaida(dir) {}
-
+using namespace std;
+Maquina::Maquina(int c, char dir)
+    : custo(c), direcaoSaida(dir), numEngenheiros(0) {}
 int Maquina::getCusto() const { return custo; }
-
 void Maquina::setCusto(int c) { custo = c; }
-
 char Maquina::getDirecaoSaida() const { return direcaoSaida; }
-
 void Maquina::setDirecaoSaida(char d) { direcaoSaida = d; }
-
-std::string Maquina::getNomeTipo() const { return std::string(1, getCaracter()); }
-
-std::string Maquina::getInfoDetalhada(int) const {
-    return "Tipo: " + getNomeTipo() + " | Saida: " + std::string(1, direcaoSaida);
+int Maquina::getNumEngenheiros() const { return numEngenheiros; }
+void Maquina::adicionarEngenheiro() { numEngenheiros++; }
+void Maquina::removerEngenheiro() {
+    if (numEngenheiros > 0) {
+        numEngenheiros--;
+    }
 }
-
+void Maquina::limparEngenheiros() { numEngenheiros = 0; }
+int Maquina::getDuracaoEfetiva(int duracaoBase) const {
+    int reducao = numEngenheiros * Settings::engenheiro_reducao_duracao;
+    return max(Settings::maquina_duracao_minima, duracaoBase - reducao);
+}
+string Maquina::getNomeTipo() const { return string(1, getCaracter()); }
+string Maquina::getInfoDetalhada(int) const {
+    return "Tipo: " + getNomeTipo() +
+           " | Saida: " + string(1, direcaoSaida) +
+           " | Engenheiros: " + to_string(numEngenheiros);
+}
 bool Maquina::aceitaItem(const Item*) const { return false; }
-
 bool Maquina::recebeItem(Item*) { return false; }
-
 void Maquina::novoInstante() {}

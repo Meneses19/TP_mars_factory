@@ -10,9 +10,9 @@
 class ComandoContrata : public Comando {
 public:
     string getNome() const override { return "contrata"; }
-    string getSintaxe() const override { return "contrata"; }
+    string getSintaxe() const override { return "contrata <nome>"; }
     string getDescricao() const override {
-        return "Contrata um novo engenheiro (Entrega Final).";
+        return "Contrata um novo engenheiro com o nome indicado.";
     }
     bool executa(Fabrica& fabrica, const vector<string>& args) override;
 };
@@ -21,7 +21,7 @@ public:
     string getNome() const override { return "atribui"; }
     string getSintaxe() const override { return "atribui <id> <lc>"; }
     string getDescricao() const override {
-        return "Atribui o engenheiro id a maquina na posicao lc (Entrega Final).";
+        return "Atribui o engenheiro id a maquina na posicao lc.";
     }
     bool executa(Fabrica& fabrica, const vector<string>& args) override;
 };
@@ -30,8 +30,8 @@ public:
     string getNome() const override { return "despede"; }
     string getSintaxe() const override { return "despede <id>"; }
     string getDescricao() const override {
-        return "Despede o engenheiro id (Entrega Final).";
+        return "Despede o engenheiro id.";
     }
     bool executa(Fabrica& fabrica, const vector<string>& args) override;
 };
-#endif //TP_MARS_FACTORY_COMANDOSENGENHEIROS_H
+#endif // TP_MARS_FACTORY_COMANDOSENGENHEIROS_H

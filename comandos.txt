@@ -1,5 +1,40 @@
-compra P AA d
-compra T AB d
-avanca 2
+carrega mapa_teste.txt
+compra P AB d
+compra R AC d
+compra O AD d
+
+contrata Alice
+contrata Bob
+contrata Carlos
 estado
-lposicao AA
+
+atribui 1 AB
+atribui 2 AB
+atribui 3 AC
+lposicao AB
+estado
+
+atribui 2 AD
+lposicao AB
+lposicao AD
+
+vende AD
+estado
+
+despede 3
+estado
+
+avanca 5
+estado
+
+atribui 99 AB
+atribui 2 BA
+atribui 1 AB
+despede 3
+
+compra O AE d
+compra O AF d
+compra L BB d
+estado
+avanca 5
+estado
